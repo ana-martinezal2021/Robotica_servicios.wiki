@@ -34,3 +34,6 @@ To do this, we had to take 8 minutes as a reference and when that time was reach
 During the development, difficulties have been faced such as obtaining the correct spiral movement or face detection; for the latter it has been necessary to test parameters, remove the equalizer from the image histogram and vary the height of the drone for correct detection. Furthermore, when detecting faces it has been necessary to continuously rotate the image of the ventral camera since the OpenCV method had difficulties with certain angles, so we passed the rotated image several times until we achieved a complete 360º rotation, giving it more likely to detect a face.
 
 ## Video
+
+https://github.com/user-attachments/assets/c4eb7851-2198-414e-98d5-050badf18f4e
+
