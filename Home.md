@@ -9,4 +9,6 @@ The service robotics market and adjacent technologies are in a constant ‘work 
 ## Execises
 You can access the blog of each practice by clicking on its name:
 
+* [Rescue People](https://github.com/ana-martinezal2021/Robotica_servicios/wiki/Rescue-People)
+
 
