@@ -73,5 +73,45 @@ In addition, because the axes of the beacons and the camera are different, rotat
 
 The second matrix is the one that relates the coordinates in the gazebo world to those of the beacon. In this case the matrix is obtained with the position and orientation of the beacons thanks to the code added in the initial detection function. In addition, a rotation around Z of the orientation angle of the beacons has to be performed.
 
-## Peculiarities
+**matrix_world2camera**
+
+Finally, we obtain the matrix that gives us the relationship we need between the gazebo world, which is where the robot is located, and the camera through which the beacons distributed around the house are detected.
+
+For this, all we have to do is multiply the two previous ones in the following order to obtain the correct matrix:
+
+`        matrix_world2camera = np.dot(matrix_world2beacon, matrix_beacon2camera)
+`
+
+### Navigation
+
+For navigation, a simple code is used which is based on commanding random values between -1 and 1 for the angular velocity and between 0 and 0.5 for the linear velocity. In case of missing a waypoint detection, the robot stops and turns on itself until it detects a waypoint again. Due to the lack of lasers or bumpers the navigation is pseudo-random.
+
+### Main
+
+The following is done in the main loop:
+1. Call the detect_tag function, which detects the AprilTags in the image, returns their corners in 2D and their positions in 3D using the configuration information loaded from the YAML file.
+
+2. It checks if a tag is being detected so that if it is not, it performs the search turn mentioned in the navigation.
+
+3. Each detected Waypoint is processed. If beacons are detected, the code enters a loop that processes each beacon:
+
+> - It obtains the 3D coordinates of the beacon corners in its own reference frame.
+
+> - The orientation angle (tag_angle) of the beacon is extracted and the position on the z-axis is updated to 0.8 metres (fixed height of the beacons).
+
+> - The three transforms are calculated.
+
+> - The estimated orientation and position are extracted:
+
+> > > _pitch_pos_: Pitch angle calculated from the transformation matrix.
+
+> > > _yaw_pos_: Horizontal yaw angle.
+
+> > > _position_: Position of the camera in three-dimensional space.
+
+> - The navigation function is called, which adjusts the robot velocities and displays the estimated position in the GUI.
+
 ## Video
+
+https://github.com/user-attachments/assets/92d1f9a6-67e2-40c0-af96-29e58c4b4786
+
