@@ -11,4 +11,6 @@ You can access the blog of each practice by clicking on its name:
 
 * [Rescue People](https://github.com/ana-martinezal2021/Robotica_servicios/wiki/Rescue-People)
 
+* [Marker Link Localization](https://github.com/ana-martinezal2021/Robotica_servicios/wiki/Marker-Visual-Localization)
+
 
