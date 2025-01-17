@@ -13,4 +13,6 @@ You can access the blog of each practice by clicking on its name:
 
 * [Marker Link Localization](https://github.com/ana-martinezal2021/Robotica_servicios/wiki/Marker-Visual-Localization)
 
+* [Amazon Warehouse](https://github.com/ana-martinezal2021/Robotica_servicios/wiki/Amazon-Warehouse)
+
 
