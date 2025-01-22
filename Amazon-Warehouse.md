@@ -71,3 +71,10 @@ The alligmentWithShelves function ensures that the robot's orientation aligns wi
 First, it loads and processes the map, then expands obstacles to account for the robot's dimensions. It calculates the goals' 2D coordinates and plans a path to a specific goal. If no valid path is found, it retries until a solution is obtained. Once the path is calculated, the coordinates are converted to 3D, and the robot navigates along this path using a state machine. The robot moves to the target, aligns itself with the shelves, lifts or puts down the shelf as necessary, and finally returns to its starting position after completing the task. The process continues in a loop until the task is completed or an error occurs.
 
 ## Videos
+
+
+https://github.com/user-attachments/assets/4525e1d8-8fb0-4b57-b69e-108709fe127d
+
+
+https://github.com/user-attachments/assets/31dbf18b-e920-4d3d-a60f-1126b0aadbff
+
