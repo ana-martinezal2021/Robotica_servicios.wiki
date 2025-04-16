@@ -36,7 +36,7 @@ Once a suitable spot is detected and the parking maneuver begins, the system con
 
 ## Parking space detection
 
-* Detection with laser angle range
+### Detection with laser angle range
 
 While the car is travelling in a straight line, the system constantly monitors the data from the right-side laser (usually the one pointing towards the kerb) to detect available parking spaces.
 
@@ -44,7 +44,21 @@ The angle range analysed is -45° to 45°, which covers a wide area to the sides
 
 This distance threshold is adjustable and can be adapted to the size of the vehicle or the surrounding conditions. When a valid space is detected, the system generates an event that interrupts the car's normal driving and activates the parking manoeuvre logic.
 
-* Detection by rectangular area
+### Detection by rectangular area
+
+The spot_available() method is designed to detect whether there is an obstacle in a specific area to the right side of the vehicle, using data from the right-side laser sensor. Instead of checking all distance values from the sensor or relying on a general distance threshold, this method defines a rectangular region in space (based on coordinates in the vehicle's local reference frame) and checks whether any point detected by the laser falls within that region.
+
+1. The right laser values are obtained using HAL.getRightLaserData().values.
+
+2. These data points are then transformed from polar coordinates (distance and angle) into Cartesian coordinates (x, y) using the parse_laser_data() function.
+
+3. All resulting points are iterated through, and the method checks if any of them fall within the defined area.
+
+4. If any point is found inside the region, it is considered that there is an obstacle present (such as a parked car), and the function returns False.
+
+5. If there are no points within the area, the space is assumed to be empty, and the function returns True, which could be interpreted as a potentially available parking spot.
+
+
 
 ## Parking manoeuvres
 
