@@ -36,11 +36,15 @@ Once a suitable spot is detected and the parking maneuver begins, the system con
 
 ## Parking space detection
 
+* Detection with laser angle range
+
 While the car is travelling in a straight line, the system constantly monitors the data from the right-side laser (usually the one pointing towards the kerb) to detect available parking spaces.
 
 The angle range analysed is -45° to 45°, which covers a wide area to the sides of the vehicle. If all measurements within this range exceed a certain distance threshold (e.g. 7 metres), it is assumed that there is a sufficiently large and clear parking space.
 
 This distance threshold is adjustable and can be adapted to the size of the vehicle or the surrounding conditions. When a valid space is detected, the system generates an event that interrupts the car's normal driving and activates the parking manoeuvre logic.
+
+* Detection by rectangular area
 
 ## Parking manoeuvres
 
